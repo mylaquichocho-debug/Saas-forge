@@ -1,0 +1,1 @@
+import express from 'express';\nimport { SHARED_CONSTANT } from '@saas-forge/shared';\n\nconst app = express();\nconst port = 3000;\n\napp.get('/', (req, res) => {\n  res.send(`API is running. Shared constant: ${SHARED_CONSTANT}`);\n});\n\napp.listen(port, '0.0.0.0', () => {\n  console.log(`API listening on port ${port}`);\n});

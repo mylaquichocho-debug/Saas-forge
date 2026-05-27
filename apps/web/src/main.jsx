@@ -1,0 +1,1 @@
+import React from 'react';\nimport ReactDOM from 'react-dom/client';\nimport { SHARED_CONSTANT } from '@saas-forge/shared';\n\nfunction App() {\n  return (\n    <div>\n      <h1>SaaS Forge Web</h1>\n      <p>Shared Constant: {SHARED_CONSTANT}</p>\n    </div>\n  );\n}\n\nReactDOM.createRoot(document.getElementById('root')).render(<App />);
