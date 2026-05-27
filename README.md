@@ -1,12 +1,21 @@
-# SaaS Forge Monorepo
+# SaaS Forge Monorepo (TypeScript)
 
-Welcome to the SaaS Forge project! This is a monorepo powered by `pnpm` workspaces.
+Welcome to the SaaS Forge project! This is a monorepo powered by `pnpm` workspaces and TypeScript.
 
 ## Structure
 
-- `apps/api`: Express.js backend.
-- `apps/web`: React/Vite frontend.
-- `packages/shared`: Shared logic and types.
+- `backend/`: Node.js/Express backend (TypeScript).
+- `frontend/`: React/Vite frontend (TypeScript/SWC).
+- `shared/`: Shared logic and types (TypeScript).
+- `tests/`: End-to-end and integration tests.
+
+## Tech Stack
+
+- **Monorepo:** pnpm workspaces
+- **Backend:** Node.js, Express, tsx (dev), tsc (build)
+- **Frontend:** React, Vite, SWC
+- **Language:** TypeScript throughout
+- **CI/CD:** GitHub Actions
 
 ## Getting Started
 
@@ -17,24 +26,21 @@ Welcome to the SaaS Forge project! This is a monorepo powered by `pnpm` workspac
 
 2.  **Run development servers:**
 
-    - **API:**
+    - **Backend:**
       ```bash
-      pnpm --filter @saas-forge/api dev
+      pnpm --filter @saas-forge/backend dev
       ```
-    - **Web:**
+    - **Frontend:**
       ```bash
-      pnpm --filter @saas-forge/web dev
+      pnpm --filter @saas-forge/frontend dev
       ```
 
-    Or run both from the root (if you have a runner configured):
+    Or run all in parallel (requires root `dev` script):
     ```bash
     pnpm dev
     ```
 
-## Technology Stack
+## Scripts
 
-- **Monorepo:** pnpm workspaces
-- **Backend:** Node.js, Express
-- **Frontend:** React, Vite
-- **Language:** JavaScript/TypeScript (configured for ESM)
-- **CI/CD:** GitHub Actions
+- `pnpm build`: Build all packages.
+- `pnpm install`: Install and link all dependencies.
