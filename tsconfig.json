@@ -14,7 +14,7 @@
     "incremental": true,
     "baseUrl": ".",
     "paths": {
-      "@saas-forge/shared": ["shared/index.ts"]
+      "@saas-forge/shared": ["shared/src/index.ts"]
     }
   },
   "exclude": ["node_modules", "dist"]
