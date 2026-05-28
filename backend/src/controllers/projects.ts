@@ -3,7 +3,8 @@ import db from '../db/index.js';
 import { AuthRequest } from '../middleware/auth.js';
 
 export const createProject = async (req: AuthRequest, res: Response) => {
-  const { name, teamId, settings } = req.body;
+  const { name, settings } = req.body;
+  const teamId = req.params.id || req.body.teamId;
   const user = req.user;
 
   if (!name || !teamId) {
@@ -46,7 +47,7 @@ export const createProject = async (req: AuthRequest, res: Response) => {
 };
 
 export const getProjects = async (req: AuthRequest, res: Response) => {
-  const { teamId } = req.query;
+  const teamId = req.params.id || req.query.teamId;
   const user = req.user;
 
   if (!user) {
@@ -181,3 +182,15 @@ export const deleteProject = async (req: AuthRequest, res: Response) => {
     res.status(500).json({ message: 'Server error during project deletion' });
   }
 };
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'

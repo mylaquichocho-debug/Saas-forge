@@ -7,6 +7,9 @@ import Layout from './components/Layout';
 import LoginPage from './pages/LoginPage';
 import SignupPage from './pages/SignupPage';
 import DashboardPage from './pages/DashboardPage';
+import TeamsListPage from './pages/TeamsListPage';
+import TeamDetailPage from './pages/TeamDetailPage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 import './styles.css';
 
 function App() {
@@ -17,15 +20,17 @@ function App() {
           <Route path="/login" element={<LoginPage />} />
           <Route path="/signup" element={<SignupPage />} />
           <Route
-            path="/dashboard"
             element={
               <ProtectedRoute>
                 <Layout />
               </ProtectedRoute>
             }
           >
-            <Route index element={<DashboardPage />} />
-            <Route path="settings" element={<SettingsPlaceholder />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/teams" element={<TeamsListPage />} />
+            <Route path="/teams/:id" element={<TeamDetailPage />} />
+            <Route path="/projects/:id" element={<ProjectDetailPage />} />
+            <Route path="/dashboard/settings" element={<SettingsPlaceholder />} />
           </Route>
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
         </Routes>
@@ -48,4 +53,9 @@ if (rootElement) {
   ReactDOM.createRoot(rootElement).render(<App />);
 } else {
   console.error('Failed to find root element');
-}
+}/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'

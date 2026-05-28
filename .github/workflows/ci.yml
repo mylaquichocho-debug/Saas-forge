@@ -1,1 +1,21 @@
-name: CI\non:\n  push:\n    branches: [ main ]\n  pull_request:\n    branches: [ main ]\njobs:\n  build:\n    runs-on: ubuntu-latest\n    steps:\n    - uses: actions/checkout@v4\n    - uses: pnpm/action-setup@v4\n      with:\n        version: 11.3.0\n    - uses: actions/setup-node@v4\n      with:\n        node-version: 20\n        cache: "pnpm"\n    - run: pnpm install\n    - run: pnpm build
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: pnpm/action-setup@v4
+      with:
+        version: 11.3.0
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+        cache: "pnpm"
+    - run: pnpm install
+    - run: pnpm build
+    - run: pnpm test

@@ -1,4 +1,5 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+// Vite proxy handles /api forwarding to port 3000
+const API_BASE = import.meta.env.VITE_API_URL || '';
 
 export interface AuthResponse {
   token: string;
@@ -38,7 +39,7 @@ export async function login(email: string, password: string): Promise<AuthRespon
 }
 
 export async function register(name: string, email: string, password: string): Promise<AuthResponse> {
-  const res = await fetch(`${API_BASE}/api/auth/register`, {
+  const res = await fetch(`${API_BASE}/api/auth/signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, password }),
@@ -53,5 +54,6 @@ export async function getMe(token: string): Promise<AuthResponse['user']> {
       Authorization: `Bearer ${token}`,
     },
   });
-  return handleResponse<AuthResponse['user']>(res);
+  const data = await handleResponse<{ user: AuthResponse['user'] }>(res);
+  return data.user;
 }
