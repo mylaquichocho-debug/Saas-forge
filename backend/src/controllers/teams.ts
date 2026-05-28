@@ -144,3 +144,84 @@ export const deleteTeam = async (req: AuthRequest, res: Response) => {
     res.status(500).json({ message: 'Server error during team deletion' });
   }
 };
+
+export const addMember = async (req: AuthRequest, res: Response) => {
+  const { id } = req.params;
+  const { userId } = req.body;
+  const user = req.user;
+
+  if (!user) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+
+  if (!userId) {
+    return res.status(400).json({ message: 'userId is required' });
+  }
+
+  try {
+    const teams = db.getTeams();
+    const teamIndex = teams.findIndex((t: any) => t.id === Number(id));
+
+    if (teamIndex === -1) {
+      return res.status(404).json({ message: 'Team not found' });
+    }
+
+    const team = teams[teamIndex];
+    if (team.ownerId !== user.id) {
+      return res.status(403).json({ message: 'Only the owner can add members' });
+    }
+
+    if (team.members.includes(userId)) {
+      return res.status(400).json({ message: 'User is already a member' });
+    }
+
+    team.members.push(userId);
+    db.saveTeams(teams);
+
+    res.json({ team });
+  } catch (error) {
+    console.error('Add member error:', error);
+    res.status(500).json({ message: 'Server error during adding member' });
+  }
+};
+
+export const removeMember = async (req: AuthRequest, res: Response) => {
+  const { id, userId } = req.params;
+  const user = req.user;
+
+  if (!user) {
+    return res.status(401).json({ message: 'Unauthorized' });
+  }
+
+  try {
+    const teams = db.getTeams();
+    const teamIndex = teams.findIndex((t: any) => t.id === Number(id));
+
+    if (teamIndex === -1) {
+      return res.status(404).json({ message: 'Team not found' });
+    }
+
+    const team = teams[teamIndex];
+    if (team.ownerId !== user.id && user.id !== Number(userId)) {
+      return res.status(403).json({ message: 'Only the owner can remove members, or users can remove themselves' });
+    }
+
+    if (team.ownerId === Number(userId)) {
+      return res.status(400).json({ message: 'Owner cannot be removed from the team' });
+    }
+
+    team.members = team.members.filter((m: any) => m !== Number(userId));
+    db.saveTeams(teams);
+
+    res.json({ team });
+  } catch (error) {
+    console.error('Remove member error:', error);
+    res.status(500).json({ message: 'Server error during removing member' });
+  }
+};
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
