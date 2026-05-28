@@ -1,11 +1,9 @@
 import { Router } from 'express';
-import { signup, login, getMe } from '../controllers/auth.js';
-import { authenticate } from '../middleware/auth.js';
+import { login, signup } from '../controllers/auth.js';
 
-const router = Router();
+const router: Router = Router();
 
-router.post('/signup', signup);
 router.post('/login', login);
-router.get('/me', authenticate, getMe);
+router.post('/signup', signup);
 
 export default router;

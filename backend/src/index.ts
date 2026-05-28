@@ -1,21 +1,27 @@
-import express, { Request, Response } from 'express';
+import express, { Request, Response, Express } from 'express';
 import { SHARED_CONSTANT } from '@saas-forge/shared';
 import authRoutes from './routes/auth.js';
+import teamRoutes from './routes/teams.js';
+import projectRoutes from './routes/projects.js';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
-const app = express();
+export const app: Express = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);
+app.use('/api/teams', teamRoutes);
+app.use('/api/projects', projectRoutes);
 
 app.get('/', (req: Request, res: Response) => {
   res.send(`SaaS Forge API (TS) is running. Shared constant: ${SHARED_CONSTANT}`);
 });
 
-app.listen(port, () => {
-  console.log(`API listening on port ${port}`);
-});
+if (process.env.NODE_ENV !== 'test') {
+  app.listen(port, () => {
+    console.log(`API listening on port ${port}`);
+  });
+}
