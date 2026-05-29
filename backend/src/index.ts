@@ -3,6 +3,7 @@ import { SHARED_CONSTANT } from '@saas-forge/shared';
 import authRoutes from './routes/auth.js';
 import teamRoutes from './routes/teams.js';
 import projectRoutes from './routes/projects.js';
+import taskRoutes from './routes/tasks.js';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -15,6 +16,7 @@ app.use(express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/teams', teamRoutes);
 app.use('/api/projects', projectRoutes);
+app.use('/api/tasks', taskRoutes);
 
 app.get('/', (req: Request, res: Response) => {
   res.send(`SaaS Forge API (TS) is running. Shared constant: ${SHARED_CONSTANT}`);
