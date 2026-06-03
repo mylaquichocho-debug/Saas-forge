@@ -1,12 +1,11 @@
 import { authHeaders, handleResponse, apiUrl } from './client';
-import type { Team } from './teams';
 
 export interface Project {
-  id: string | number;
+  id: number;
   name: string;
-  description?: string;
-  team_id: string | number;
-  created_at: string;
+  teamId: number;
+  settings: Record<string, string>;
+  createdAt: string;
 }
 
 export interface ProjectListResponse {
@@ -37,7 +36,10 @@ export async function createProject(teamId: string | number, name: string, descr
   const res = await fetch(apiUrl(`/api/teams/${teamId}/projects`), {
     method: 'POST',
     headers: authHeaders(),
-    body: JSON.stringify({ name, description }),
+    body: JSON.stringify({
+      name,
+      ...(description ? { settings: { description } } : {}),
+    }),
   });
   const data = await handleResponse<ProjectResponse>(res);
   return data.project;

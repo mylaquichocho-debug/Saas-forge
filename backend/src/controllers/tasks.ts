@@ -3,7 +3,8 @@ import db from '../db/index.js';
 import { AuthRequest } from '../middleware/auth.js';
 
 export const createTask = async (req: AuthRequest, res: Response) => {
-  const { title, description, projectId, status } = req.body;
+  const { title, description, status } = req.body;
+  const projectId = req.params.projectId || req.body.projectId;
   const user = req.user;
 
   if (!title || !projectId) {
@@ -51,7 +52,7 @@ export const createTask = async (req: AuthRequest, res: Response) => {
 };
 
 export const getTasks = async (req: AuthRequest, res: Response) => {
-  const { projectId } = req.query;
+  const projectId = req.params.projectId || req.query.projectId;
   const user = req.user;
 
   if (!user) {

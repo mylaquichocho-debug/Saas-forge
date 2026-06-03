@@ -12,9 +12,9 @@ router.get('/', getTeams);
 router.get('/:id', getTeamById);
 router.put('/:id', updateTeam);
 router.delete('/:id', deleteTeam);
-router.post('/:id/members', addMember);
-router.delete('/:id/members/:userId', removeMember);
-router.post('/:id/projects', createProject);
-router.get('/:id/projects', getProjects);
+router.post('/:teamId/members', addMember);
+router.delete('/:teamId/members/:userId', removeMember);
+router.post('/:teamId/projects', createProject);
+router.get('/:teamId/projects', getProjects);
 
 export default router;

@@ -95,7 +95,8 @@ export default function TeamsListPage() {
           {teams.map((team) => (
             <Link to={`/teams/${team.id}`} key={team.id} className="card card-link">
               <h3>{team.name}</h3>
-              <p className="card-meta">Created {new Date(team.created_at).toLocaleDateString()}</p>
+              <p className="card-meta">{team.members.length} member{team.members.length !== 1 ? 's' : ''}</p>
+              <p className="card-meta">Created {new Date(team.createdAt).toLocaleDateString()}</p>
             </Link>
           ))}
         </div>
@@ -103,3 +104,9 @@ export default function TeamsListPage() {
     </div>
   );
 }
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'
+/home/engine/.bashrc: line 1: syntax error near unexpected token `('
+/home/engine/.bashrc: line 1: `. /etc/profile.d/workload-containment.shn# ~/.bashrc: executed by bash(1) for non-login shells.'

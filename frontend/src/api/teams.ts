@@ -1,10 +1,11 @@
 import { authHeaders, handleResponse, apiUrl } from './client';
 
 export interface Team {
-  id: string | number;
+  id: number;
   name: string;
-  created_by: string | number;
-  created_at: string;
+  ownerId: number;
+  members: number[];
+  createdAt: string;
 }
 
 export interface TeamListResponse {

@@ -4,7 +4,7 @@ import { AuthRequest } from '../middleware/auth.js';
 
 export const createProject = async (req: AuthRequest, res: Response) => {
   const { name, settings } = req.body;
-  const teamId = req.params.id || req.body.teamId;
+  const teamId = req.params.teamId || req.params.id || req.body.teamId;
   const user = req.user;
 
   if (!name || !teamId) {
@@ -47,7 +47,7 @@ export const createProject = async (req: AuthRequest, res: Response) => {
 };
 
 export const getProjects = async (req: AuthRequest, res: Response) => {
-  const teamId = req.params.id || req.query.teamId;
+  const teamId = req.params.teamId || req.params.id || req.query.teamId;
   const user = req.user;
 
   if (!user) {

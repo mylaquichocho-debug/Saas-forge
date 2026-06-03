@@ -146,7 +146,8 @@ export const deleteTeam = async (req: AuthRequest, res: Response) => {
 };
 
 export const addMember = async (req: AuthRequest, res: Response) => {
-  const { id } = req.params;
+  const { teamId, id } = req.params;
+  const targetId = teamId || id;
   const { userId } = req.body;
   const user = req.user;
 
@@ -160,7 +161,7 @@ export const addMember = async (req: AuthRequest, res: Response) => {
 
   try {
     const teams = db.getTeams();
-    const teamIndex = teams.findIndex((t: any) => t.id === Number(id));
+    const teamIndex = teams.findIndex((t: any) => t.id === Number(targetId));
 
     if (teamIndex === -1) {
       return res.status(404).json({ message: 'Team not found' });
@@ -186,7 +187,8 @@ export const addMember = async (req: AuthRequest, res: Response) => {
 };
 
 export const removeMember = async (req: AuthRequest, res: Response) => {
-  const { id, userId } = req.params;
+  const { teamId, id, userId } = req.params;
+  const targetId = teamId || id;
   const user = req.user;
 
   if (!user) {
@@ -195,7 +197,7 @@ export const removeMember = async (req: AuthRequest, res: Response) => {
 
   try {
     const teams = db.getTeams();
-    const teamIndex = teams.findIndex((t: any) => t.id === Number(id));
+    const teamIndex = teams.findIndex((t: any) => t.id === Number(targetId));
 
     if (teamIndex === -1) {
       return res.status(404).json({ message: 'Team not found' });
