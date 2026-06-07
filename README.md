@@ -8,6 +8,7 @@ Welcome to the SaaS Forge project! This is a monorepo powered by `pnpm` workspac
 - `frontend/`: React/Vite frontend (TypeScript/SWC).
 - `shared/`: Shared logic and types (TypeScript).
 - `tests/`: End-to-end and integration tests.
+- `landing/`: Marketing landing page (React/Vite).
 
 ## Tech Stack
 
