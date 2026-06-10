@@ -3,7 +3,7 @@ import { createTeam, getTeams, getTeamById, updateTeam, deleteTeam, addMember, r
 import { createProject, getProjects } from '../controllers/projects.js';
 import { authenticate } from '../middleware/auth.js';
 
-const router = Router();
+const router: Router = Router();
 
 router.use(authenticate);
 

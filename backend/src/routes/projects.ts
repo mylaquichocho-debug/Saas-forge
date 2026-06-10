@@ -3,7 +3,7 @@ import { createProject, getProjects, getProjectById, updateProject, deleteProjec
 import { createTask, getTasks } from '../controllers/tasks.js';
 import { authenticate } from '../middleware/auth.js';
 
-const router = Router();
+const router: Router = Router();
 
 router.use(authenticate);
 

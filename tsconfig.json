@@ -19,7 +19,8 @@
   "references": [
     { "path": "./shared" },
     { "path": "./backend" },
-    { "path": "./frontend" }
+    { "path": "./frontend" },
+    { "path": "./landing" }
   ],
   "exclude": ["node_modules", "dist", "tests"]
 }

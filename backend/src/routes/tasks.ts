@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { createTask, getTasks, getTaskById, updateTask, deleteTask } from '../controllers/tasks.js';
 import { authenticate } from '../middleware/auth.js';
 
-const router = Router();
+const router: Router = Router();
 
 router.use(authenticate);
 

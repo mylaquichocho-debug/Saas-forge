@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SaaS Forge — Ship your SaaS in weeks, not months</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0a0a0b;
+      --bg-card: #141416;
+      --bg-card-hover: #1a1a1e;
+      --border: #1f1f23;
+      --text: #f4f4f5;
+      --text-muted: #9ca3af;
+      --accent: #6366f1;
+      --accent-hover: #818cf8;
+      --accent-glow: rgba(99, 102, 241, 0.15);
+      --success: #22c55e;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animations */
+    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .fade-in-delay-1 { transition-delay: 0.1s; }
+    .fade-in-delay-2 { transition-delay: 0.2s; }
+    .fade-in-delay-3 { transition-delay: 0.3s; }
+
+    /* Nav */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10, 10, 11, 0.8); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo { font-weight: 800; font-size: 20px; letter-spacing: -0.5px; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent); color: #fff !important; padding: 8px 20px;
+      border-radius: var(--radius-sm); font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--accent-hover) !important; }
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--text); cursor: pointer; padding: 8px; }
+    .mobile-menu-btn svg { width: 24px; height: 24px; }
+
+    /* Sections */
+    section { padding: 100px 24px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      display: inline-block; font-size: 13px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 1px; color: var(--accent); margin-bottom: 12px;
+    }
+    .section-title { font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.2; margin-bottom: 16px; }
+    .section-subtitle { color: var(--text-muted); font-size: 18px; max-width: 600px; line-height: 1.6; }
+
+    /* Hero */
+    .hero {
+      min-height: 90vh; display: flex; align-items: center;
+      background: radial-gradient(ellipse 80% 60% at 50% -20%, rgba(99, 102, 241, 0.08), transparent);
+      padding-top: 120px;
+    }
+    .hero-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.25);
+      padding: 6px 16px; border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--accent);
+      margin-bottom: 32px;
+    }
+    .hero-badge-dot { width: 6px; height: 6px; background: var(--success); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .hero h1 { font-size: 64px; font-weight: 800; letter-spacing: -2px; line-height: 1.1; margin-bottom: 24px; }
+    .hero h1 span { background: linear-gradient(135deg, var(--accent), #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .hero p { font-size: 20px; color: var(--text-muted); max-width: 640px; margin: 0 auto 40px; line-height: 1.6; }
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: var(--radius-sm); font-size: 16px;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      border: none; transition: all 0.2s; font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); transform: translateY(-1px); box-shadow: 0 8px 24px var(--accent-glow); }
+    .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: var(--bg-card-hover); border-color: var(--text-muted); transform: translateY(-1px); }
+    .hero-stats { display: flex; justify-content: center; gap: 48px; margin-top: 64px; }
+    .hero-stat { text-align: center; }
+    .hero-stat-num { font-size: 32px; font-weight: 800; color: var(--text); }
+    .hero-stat-label { font-size: 14px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Problem */
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .problem-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px; transition: all 0.2s;
+    }
+    .problem-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
+    .problem-icon { font-size: 28px; margin-bottom: 16px; }
+    .problem-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+    .problem-card p { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+
+    /* Solution */
+    .solution { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .solution-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; margin-top: 48px; }
+    .solution-card {
+      display: flex; gap: 20px; padding: 24px; border-radius: var(--radius);
+      border: 1px solid var(--border); transition: all 0.2s;
+    }
+    .solution-card:hover { background: var(--bg-card-hover); }
+    .solution-icon {
+      width: 48px; height: 48px; min-width: 48px; border-radius: 12px;
+      background: var(--accent-glow); display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+    }
+    .solution-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .solution-card p { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+
+    /* How It Works */
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 48px; }
+    .step { text-align: center; }
+    .step-num {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--accent-glow);
+      border: 1px solid rgba(99, 102, 241, 0.3); display: flex; align-items: center;
+      justify-content: center; margin: 0 auto 20px; font-weight: 700; font-size: 18px; color: var(--accent);
+    }
+    .step h3 { font-size: 20px; font-weight: 600; margin-bottom: 8px; }
+    .step p { color: var(--text-muted); font-size: 15px; line-height: 1.6; max-width: 300px; margin: 0 auto; }
+
+    /* What We Build */
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .feature-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 28px; transition: all 0.2s;
+    }
+    .feature-card:hover { background: var(--bg-card-hover); transform: translateY(-2px); }
+    .feature-icon { font-size: 24px; margin-bottom: 12px; }
+    .feature-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .feature-card p { color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+
+    /* Pricing */
+    .pricing { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .pricing-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 36px 28px; transition: all 0.2s; display: flex; flex-direction: column;
+    }
+    .pricing-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .pricing-card.featured {
+      border-color: var(--accent); background: rgba(99, 102, 241, 0.04);
+      position: relative;
+    }
+    .pricing-card.featured::before {
+      content: 'Most Popular'; position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--accent); color: #fff; font-size: 12px; font-weight: 600;
+      padding: 4px 16px; border-radius: 100px;
+    }
+    .pricing-name { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); margin-bottom: 8px; }
+    .pricing-price { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 4px; }
+    .pricing-price span { font-size: 16px; font-weight: 400; color: var(--text-muted); }
+    .pricing-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+    .pricing-features { list-style: none; margin-bottom: 32px; flex: 1; }
+    .pricing-features li {
+      padding: 8px 0; font-size: 14px; color: var(--text-muted);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .pricing-features li::before { content: '✓'; color: var(--success); font-weight: 700; }
+    .pricing-card .btn { width: 100%; justify-content: center; text-align: center; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border); padding: 48px 24px;
+      text-align: center; color: var(--text-muted); font-size: 14px;
+    }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero h1 { font-size: 42px; }
+      .section-title { font-size: 28px; }
+      .problem-grid, .pricing-grid { grid-template-columns: 1fr; }
+      .solution-grid, .features-grid { grid-template-columns: 1fr; }
+      .steps { grid-template-columns: 1fr; gap: 48px; }
+      .hero-stats { gap: 24px; flex-wrap: wrap; }
+      .hero-stat-num { font-size: 24px; }
+      nav { position: relative; }
+      .hero { padding-top: 40px; min-height: auto; }
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: block; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 16px 24px; gap: 16px; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 60px 16px; }
+      .hero h1 { font-size: 32px; letter-spacing: -1px; }
+      .hero p { font-size: 16px; }
+      .btn { padding: 12px 24px; font-size: 14px; }
+      .pricing-grid { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">SaaS<span>Forge</span></div>
+      <div class="nav-links" id="navLinks">
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#how">How It Works</a>
+        <a href="#features">What We Build</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#pricing" class="nav-cta">Get Started</a>
+      </div>
+      <button class="mobile-menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12h18M3 6h18M3 18h18"/>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="hero">
+    <div class="hero-inner">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Ready to ship — full team, zero overhead</div>
+      <h1 class="fade-in">Ship your SaaS<br>in <span>weeks, not months</span></h1>
+      <p class="fade-in fade-in-delay-1">You have the vision. We have the team. A pre-assembled squad of engineers that takes your spec from idea to shipped product — no hiring, no coordination, no delays.</p>
+      <div class="hero-actions fade-in fade-in-delay-2">
+        <a href="#pricing" class="btn btn-primary">Start Building →</a>
+        <a href="#how" class="btn btn-secondary">See How It Works</a>
+      </div>
+      <div class="hero-stats fade-in fade-in-delay-3">
+        <div class="hero-stat">
+          <div class="hero-stat-num">2 weeks</div>
+          <div class="hero-stat-label">per sprint cycle</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">4 roles</div>
+          <div class="hero-stat-label">full-stack squad</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">100%</div>
+          <div class="hero-stat-label">code shipped</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="problem">
+    <div class="section-inner">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-title">Building software is harder than it should be</h2>
+      <p class="section-subtitle">Early-stage startups waste months hiring, coordinating, and hoping it works. There's a better way.</p>
+      <div class="problem-grid">
+        <div class="problem-card fade-in">
+          <div class="problem-icon">⏳</div>
+          <h3>Hiring takes forever</h3>
+          <p>Finding, vetting, and onboarding a full team takes 3-6 months. By then, your market opportunity has shifted.</p>
+        </div>
+        <div class="problem-card fade-in fade-in-delay-1">
+          <div class="problem-icon">🔗</div>
+          <h3>Coordination gaps</h3>
+          <p>Backend and frontend engineers who've never worked together. Misaligned APIs. Missed deadlines. Friction costs you weeks.</p>
+        </div>
+        <div class="problem-card fade-in fade-in-delay-2">
+          <div class="problem-icon">💰</div>
+          <h3>High overhead</h3>
+          <p>Full-time salaries, benefits, equipment, management overhead. You're paying for capacity you don't always need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="solution" id="solution">
+    <div class="section-inner">
+      <div class="section-label">The Solution</div>
+      <h2 class="section-title">Meet your team</h2>
+      <p class="section-subtitle">Four engineers, one integrated squad. No hiring, no gaps, no excuses.</p>
+      <div class="solution-grid">
+        <div class="solution-card fade-in">
+          <div class="solution-icon">🧠</div>
+          <div>
+            <h3>Tech Lead</h3>
+            <p>Architects your product, chooses the stack, reviews every line of code, and keeps the team shipping fast.</p>
+          </div>
+        </div>
+        <div class="solution-card fade-in fade-in-delay-1">
+          <div class="solution-icon">⚙️</div>
+          <div>
+            <h3>Backend Engineer</h3>
+            <p>Builds APIs, database schemas, authentication, business logic, and integrations that scale.</p>
+          </div>
+        </div>
+        <div class="solution-card fade-in fade-in-delay-2">
+          <div class="solution-icon">🎨</div>
+          <div>
+            <h3>Frontend Engineer</h3>
+            <p>Creates responsive UIs, state management, API integration, and pixel-perfect interfaces your users love.</p>
+          </div>
+        </div>
+        <div class="solution-card fade-in fade-in-delay-3">
+          <div class="solution-icon">✅</div>
+          <div>
+            <h3>QA Engineer</h3>
+            <p>Writes automated tests, runs manual QA, regression tests, and ensures quality across the full stack.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="section-inner">
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">From spec to shipped in 3 steps</h2>
+      <p class="section-subtitle">A predictable, repeatable process that turns your idea into working software.</p>
+      <div class="steps">
+        <div class="step fade-in">
+          <div class="step-num">1</div>
+          <h3>Tell us your spec</h3>
+          <p>Share your product vision, requirements, and priorities. We handle the technical decisions.</p>
+        </div>
+        <div class="step fade-in fade-in-delay-1">
+          <div class="step-num">2</div>
+          <h3>We ship in sprints</h3>
+          <p>Two-week cycles of design, build, test, review. You get working features every sprint.</p>
+        </div>
+        <div class="step fade-in fade-in-delay-2">
+          <div class="step-num">3</div>
+          <h3>Launch & iterate</h3>
+          <p>Deploy to production, collect feedback, and keep shipping. We stay with you as long as you need.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="section-inner">
+      <div class="section-label">What We Build</div>
+      <h2 class="section-title">Everything your SaaS needs</h2>
+      <p class="section-subtitle">Production-ready features, built from scratch for your product.</p>
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-icon">🔐</div>
+          <h3>Auth & Security</h3>
+          <p>JWT authentication, password hashing, session management. Your users are safe from day one.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-1">
+          <div class="feature-icon">👥</div>
+          <h3>Team Management</h3>
+          <p>Multi-tenant teams with role-based access, member invitations, and ownership controls.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-2">
+          <div class="feature-icon">📋</div>
+          <h3>Project Management</h3>
+          <p>Organize work into projects with settings, descriptions, and full CRUD operations.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-1">
+          <div class="feature-icon">✅</div>
+          <h3>Task Tracking</h3>
+          <p>Full task lifecycle with status tracking (todo → in_progress → done), filtering, and assignment.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-2">
+          <div class="feature-icon">🔌</div>
+          <h3>API Design</h3>
+          <p>RESTful APIs with TypeScript types, proper error handling, and documentation baked in.</p>
+        </div>
+        <div class="feature-card fade-in fade-in-delay-3">
+          <div class="feature-icon">🚀</div>
+          <h3>CI/CD Pipeline</h3>
+          <p>Automated testing, building, and deployment. Every commit is verified and shippable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="section-inner">
+      <div class="section-label">Pricing</div>
+      <h2 class="section-title">Invest in speed, not overhead</h2>
+      <p class="section-subtitle">Flexible engagement models that match where you are.</p>
+      <div class="pricing-grid">
+        <div class="pricing-card fade-in">
+          <div class="pricing-name">Starter</div>
+          <div class="pricing-price">$X<span>/project</span></div>
+          <div class="pricing-desc">A single scoped sprint to validate your idea or build an MVP.</div>
+          <ul class="pricing-features">
+            <li>Full squad (4 engineers)</li>
+            <li>2-week sprint</li>
+            <li>Scoped feature delivery</li>
+            <li>Code review & QA</li>
+            <li>Deployment support</li>
+          </ul>
+          <a href="mailto:hello@saasforge.dev" class="btn btn-secondary">Get Started</a>
+        </div>
+        <div class="pricing-card featured fade-in fade-in-delay-1">
+          <div class="pricing-name">Growth</div>
+          <div class="pricing-price">$X<span>/month</span></div>
+          <div class="pricing-desc">Ongoing development partnership with continuous delivery every sprint.</div>
+          <ul class="pricing-features">
+            <li>Full squad (4 engineers)</li>
+            <li>Bi-weekly sprints</li>
+            <li>Continuous feature delivery</li>
+            <li>Priority support</li>
+            <li>CI/CD pipeline management</li>
+            <li>Technical strategy</li>
+          </ul>
+          <a href="mailto:hello@saasforge.dev" class="btn btn-primary">Get Started</a>
+        </div>
+        <div class="pricing-card fade-in fade-in-delay-2">
+          <div class="pricing-name">Enterprise</div>
+          <div class="pricing-price">Custom</div>
+          <div class="pricing-desc">Dedicated team, custom terms, and enterprise-grade delivery.</div>
+          <ul class="pricing-features">
+            <li>Dedicated squad</li>
+            <li>Flexible sprint cadence</li>
+            <li>Custom SLAs</li>
+            <li>Architecture consulting</li>
+            <li>Security audit</li>
+            <li>Dedicated account manager</li>
+          </ul>
+          <a href="mailto:hello@saasforge.dev" class="btn btn-secondary">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <span>© 2025 SaaS Forge. Built by the team, for your product.</span>
+      <div class="footer-links">
+        <a href="mailto:hello@saasforge.dev">Contact</a>
+        <a href="#hero">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-triggered fade-in animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+  </script>
+</body>
+</html>
